@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>رستگار استور | فروشگاه پوشاک</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#090909;--card:#141414;--gold:#d5b45c;
+ --gold2:#f0d78f;--white:#fff;--muted:#999;--border:#292929;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:white;font-family:'Vazirmatn',sans-serif;overflow-x:hidden}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:91%;max-width:1250px;margin:auto}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+section{padding:85px 0}
+.section-title{font-size:clamp(25px,4vw,39px);font-weight:900}
+.section-sub{color:var(--muted);font-size:13px;margin-top:12px;line-height:2}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#111;border:0;padding:13px 23px;font-weight:800;font-size:12px;transition:.3s}
+.btn:hover{background:var(--gold2);transform:translateY(-3px)}
+.outline{background:transparent;color:white;border:1px solid #555;padding:12px 20px}
+.outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Loader */
+#loader{position:fixed;inset:0;background:#080808;z-index:9999;display:grid;place-items:center;transition:.7s}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-content{text-align:center}
+.loader-content h2{font-size:27px;letter-spacing:2px}
+.loader-content span{color:var(--gold)}
+.loader-bar{width:180px;height:2px;background:#333;margin:20px auto;overflow:hidden}
+.loader-bar:after{content:"";display:block;width:40%;height:100%;background:var(--gold);animation:loading 1s infinite}
+@keyframes loading{from{transform:translateX(-150%)}to{transform:translateX(350%)}}
+
+/* Header */
+header{position:fixed;top:0;width:100%;z-index:100;background:#090909df;backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.header{height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:22px;font-weight:900}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:27px}
+nav a{font-size:12px;color:#ccc;transition:.3s}
+nav a:hover{color:var(--gold)}
+.header-buttons{display:flex;gap:9px}
+.icon-btn{background:#171717;color:white;border:1px solid #333;padding:10px 13px;font-size:12px}
+.icon-btn:hover{border-color:var(--gold)}
+.menu{display:none}
+.cart-number{color:var(--gold);font-weight:900}
+
+/* Hero */
+.hero{
+ height:760px;min-height:90vh;display:flex;align-items:center;
+ position:relative;overflow:hidden;
+ background:
+ linear-gradient(90deg,transparent,#080808 95%),
+ linear-gradient(0deg,#090909,transparent 65%),
+ url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1800&q=85") center 35%/cover;
+}
+.hero-content{position:relative;z-index:2;max-width:620px}
+.hero h1{font-size:clamp(43px,7vw,80px);font-weight:900;line-height:1.5;margin:20px 0;animation:rise 1s both}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:14px;color:#ccc;line-height:2.5;max-width:480px}
+.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero-label{display:inline-block;padding:9px 16px;border:1px solid #9a7e3b;color:var(--gold);font-size:11px}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Ticker */
+.ticker{overflow:hidden;background:#151515;border-block:1px solid var(--border);padding:17px 0}
+.ticker-track{display:flex;width:max-content;animation:ticker 30s linear infinite}
+.ticker span{padding:0 40px;color:#aaa;font-size:12px}
+.ticker b{color:var(--gold)}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* Category gallery */
+.category-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:35px}
+.gallery-card{position:relative;height:320px;overflow:hidden;background:#171717;border:1px solid #333;cursor:pointer;isolation:isolate}
+.gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .7s;filter:brightness(.7)}
+.gallery-card:hover img{transform:scale(1.13) rotate(1deg);filter:brightness(.95)}
+.gallery-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e,transparent 70%);z-index:1;pointer-events:none}
+.gallery-caption{position:absolute;bottom:20px;right:20px;z-index:2}
+.gallery-caption h3{font-size:21px;color:white}
+.gallery-caption span{display:block;color:var(--gold);font-size:11px;margin-top:7px}
+.gallery-card:before{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,#ffffff35,transparent);transform:skewX(-20deg);z-index:2;transition:1s}
+.gallery-card:hover:before{left:150%}
+
+/* Products */
+.product-toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin:30px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid #333;background:#141414;color:#aaa;padding:9px 15px;font-size:11px}
+.filter.active,.filter:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.search{display:flex;border-bottom:1px solid #555}
+.search input{background:transparent;color:white;border:0;outline:none;padding:10px;width:180px}
+.search button{background:none;color:var(--gold);border:0}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:.4s;position:relative;animation:cardEntrance .7s both}
+.product:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 20px 40px #0008}
+@keyframes cardEntrance{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.product-img{height:340px;background:#eee;overflow:hidden;position:relative}
+.product-img img{width:100%;height:100%;object-fit:contain;transition:.7s}
+.product:hover .product-img img{transform:scale(1.06)}
+.product-img:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 35%,#ffffff18 50%,transparent 65%);transform:translateX(-120%);transition:1s}
+.product:hover .product-img:after{transform:translateX(120%)}
+.product-info{padding:20px}
+.product-brand{color:var(--gold);font-size:10px}
+.product-name{font-size:15px;margin:10px 0;line-height:2}
+.product-description{font-size:11px;color:#999;line-height:2}
+.product-price{font-size:19px;color:var(--gold);font-weight:900;margin:17px 0 5px}
+.product-price small{font-size:10px;color:#888;font-weight:400}
+.product-meta{font-size:10px;color:#888;margin:10px 0}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.product-actions button{padding:11px 5px;font-size:10px;border:1px solid var(--gold);background:transparent;color:var(--gold)}
+.product-actions button:first-child{background:var(--gold);color:#111}
+.product-actions button:hover{background:var(--gold2);color:#111}
+.product-label{position:absolute;top:12px;right:12px;z-index:2;background:var(--gold);color:#111;padding:6px 10px;font-size:10px;font-weight:800}
+
+/* Comparison */
+.comparison{background:#111;border-block:1px solid var(--border)}
+.table-wrap{overflow-x:auto;margin-top:30px}
+table{width:100%;min-width:600px;border-collapse:collapse}
+th,td{padding:17px;text-align:right;border-bottom:1px solid #303030;font-size:12px}
+th{background:#1b1b1b;color:var(--gold)}
+td{color:#ccc}
+td strong{color:white}
+.source-link{color:var(--gold);text-decoration:underline}
+.note{font-size:10px;color:#888;line-height:2;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
+.stat{background:#151515;border:1px solid #333;padding:25px;text-align:center}
+.stat strong{display:block;color:var(--gold);font-size:23px;margin:10px 0}
+.stat span{font-size:11px;color:#999}
+
+/* Editorial */
+.editorial{min-height:450px;display:flex;align-items:center;background:linear-gradient(90deg,#090909ee,#09090955),url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1600&q=85") center/cover}
+.editorial h2{font-size:clamp(35px,5vw,58px);line-height:1.6;margin:20px 0}
+.editorial p{font-size:13px;color:#ccc;line-height:2.5;max-width:530px}
+
+/* Benefits */
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
+.benefit{background:#151515;border:1px solid #303030;padding:28px;transition:.4s}
+.benefit:hover{border-color:var(--gold);transform:translateY(-5px)}
+.benefit span{font-size:27px;color:var(--gold)}
+.benefit h3{font-size:15px;margin:15px 0}
+.benefit p{font-size:11px;color:#999;line-height:2}
+
+/* Footer */
+footer{background:#050505;border-top:1px solid #292929;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3{color:var(--gold);font-size:14px;margin-bottom:17px}
+footer p,footer a{color:#999;font-size:11px;line-height:2.8;display:block}
+footer a:hover{color:var(--gold)}
+.copyright{text-align:center;border-top:1px solid #292929;padding-top:20px;margin-top:35px;color:#777;font-size:10px}
+
+/* Modals */
+.modal{display:none;position:fixed;inset:0;z-index:500;background:#000d;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-box{background:#151515;border:1px solid #74602f;padding:25px;width:min(750px,100%);max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;margin-bottom:20px}
+.close{background:none;color:white;border:0;font-size:26px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.detail-grid img{width:100%;height:300px;object-fit:contain;background:#eee}
+.detail-grid h2{font-size:19px;margin:12px 0}
+.detail-grid p,.detail-grid li{font-size:11px;color:#aaa;line-height:2.5}
+.detail-grid ul{padding-right:18px;margin:15px 0}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #333}
+.cart-row h4{font-size:12px}
+.cart-row small{color:#999}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{background:#292929;color:white;border:1px solid #555;padding:4px 9px}
+.total{display:flex;justify-content:space-between;margin:22px 0;font-weight:800}
+.toast{position:fixed;bottom:20px;left:20px;background:var(--gold);color:#111;padding:13px 20px;z-index:900;transform:translateY(100px);transition:.3s;font-size:12px;font-weight:800}
+.toast.show{transform:translateY(0)}
+
+/* Scroll animations */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes floatGlow{0%,100%{box-shadow:0 0 0 #d5b45c00}50%{box-shadow:0 0 25px #d5b45c20}}
+.gallery-card:hover,.benefit:hover{animation:floatGlow 2s infinite}
+
+/* Responsive */
+@media(max-width:900px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .product-img{height:290px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+ .container{width:93%}
+ section{padding:60px 0}
+ .header{height:65px}
+ .logo{font-size:17px}
+ .menu{display:block}
+ nav{display:none;position:absolute;top:65px;right:0;width:100%;background:#111;padding:20px;flex-direction:column;gap:18px}
+ nav.open{display:flex}
+ .hero{height:730px;min-height:90vh;background:linear-gradient(0deg,#090909 0%,#09090999 65%,#09090933),url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000&q=85") center/cover}
+ .hero h1{font-size:48px}
+ .hero p{font-size:12px}
+ .category-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .gallery-card{height:230px}
+ .gallery-caption{right:12px;bottom:13px}
+ .gallery-caption h3{font-size:15px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-img{height:200px}
+ .product-info{padding:11px}
+ .product-name{font-size:12px}
+ .product-price{font-size:14px}
+ .product-actions{grid-template-columns:1fr}
+ .product-actions button{padding:9px}
+ .product-description{font-size:10px}
+ .stats,.benefits{grid-template-columns:1fr}
+ .detail-grid{grid-template-columns:1fr}
+ .detail-grid img{height:220px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:370px){
+ .products{grid-template-columns:1fr}
+ .product-img{height:280px}
+ .category-gallery{grid-template-columns:1fr}
+ .gallery-card{height:260px}
+ .hero h1{font-size:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div id="loader">
+ <div class="loader-content">
+  <h2>RASTEGAR <span>STORE</span></h2>
+  <div class="loader-bar"></div>
+  <p class="eyebrow">تجربه‌ای متفاوت از خرید</p>
+ </div>
+</div>
+
+<header>
+ <div class="container header">
+  <a href="#home" class="logo">RASTEGAR <span>STORE</span></a>
+  <nav id="nav">
+   <a href="#home">خانه</a>
+   <a href="#categories">دسته‌بندی‌ها</a>
+   <a href="#shop">محصولات</a>
+   <a href="#compare">مقایسه قیمت</a>
+   <a href="#about">درباره ما</a>
+  </nav>
+  <div class="header-buttons">
+   <button class="icon-btn" onclick="openCart()">🛒 سبد <span class="cart-number" id="cartCount">۰</span></button>
+   <button class="icon-btn menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="hero-label">✦ فروشگاه تخصصی پوشاک</div>
+   <h1>استایل تو،<br><span>امضای توست.</span></h1>
+   <p>به دنیای رستگار استور خوش آمدی. انتخابی متفاوت از پوشاک مردانه، با بررسی مشخصات و مقایسه قیمت محصولات.</p>
+   <div class="hero-actions">
+    <a class="btn" href="#shop">مشاهده محصولات ←</a>
+    <a class="btn outline" href="#about">درباره فروشگاه</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="ticker">
+ <div class="ticker-track">
+  <span>RASTEGAR STORE <b>✦</b> پوشاک مردانه <b>✦</b> انتخاب هوشمند <b>✦</b> خرید متفاوت <b>✦</b></span>
+  <span>RASTEGAR STORE <b>✦</b> پوشاک مردانه <b>✦</b> انتخاب هوشمند <b>✦</b> خرید متفاوت <b>✦</b></span>
+ </div>
+</div>
+
+<section class="container" id="categories">
+ <div class="reveal">
+  <div class="eyebrow">کالکشن‌های فروشگاه</div>
+  <h2 class="section-title">دسته‌بندی <span class="gold">محصولات</span></h2>
+  <p class="section-sub">دسته مورد علاقه‌ات را انتخاب کن و تصاویر آن را ببین.</p>
+ </div>
+
+ <div class="category-gallery">
+  <article class="gallery-card reveal" onclick="showCategory('tshirt')">
+   <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900&q=85" alt="تی شرت مردانه" loading="lazy">
+   <div class="gallery-caption"><h3>تی‌شرت</h3><span>مشاهده کالکشن ←</span></div>
+  </article>
+  <article class="gallery-card reveal" onclick="showCategory('hoodie')">
+   <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900&q=85" alt="هودی و سویشرت" loading="lazy">
+   <div class="gallery-caption"><h3>هودی و سویشرت</h3><span>مشاهده کالکشن ←</span></div>
+  </article>
+  <article class="gallery-card reveal" onclick="showCategory('pants')">
+   <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=900&q=85" alt="شلوار مردانه" loading="lazy">
+   <div class="gallery-caption"><h3>شلوار</h3><span>مشاهده کالکشن ←</span></div>
+  </article>
+  <article class="gallery-card reveal" onclick="showCategory('set')">
+   <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=900&q=85" alt="استایل مردانه" loading="lazy">
+   <div class="gallery-caption"><h3>ست لباس</h3><span>مشاهده کالکشن ←</span></div>
+  </article>
+  <article class="gallery-card reveal" onclick="showCategory('tshirt')">
+   <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900&q=85" alt="استایل روزمره" loading="lazy">
+   <div class="gallery-caption"><h3>استایل روزمره</h3><span>مشاهده کالکشن ←</span></div>
+  </article>
+  <article class="gallery-card reveal" onclick="showCategory('hoodie')">
+   <img src="https://images.unsplash.com/photo-1551028506-0807df4e8c2f?w=900&q=85" alt="پوشاک اسپرت" loading="lazy">
+   <div class="gallery-caption"><h3>پوشاک اسپرت</h3><span>مشاهده کالکشن ←</span></div>
+  </article>
+ </div>
+</section>
+
+<section class="container" id="shop">
+ <div class="reveal">
+  <div class="eyebrow">محصولات منتخب</div>
+  <h2 class="section-title">ویترین <span class="gold">رستگار</span></h2>
+  <p class="section-sub">نمونه محصولات بازار با اطلاعات و قیمت مرجع.</p>
+ </div>
+
+ <div class="product-toolbar">
+  <div class="filters">
+   <button class="filter active" onclick="filterProducts('all',this)">همه</button>
+   <button class="filter" onclick="filterProducts('set',this)">ست لباس</button>
+   <button class="filter" onclick="filterProducts('tshirt',this)">تی‌شرت</button>
+   <button class="filter" onclick="filterProducts('hoodie',this)">هودی</button>
+   <button class="filter" onclick="filterProducts('pants',this)">شلوار</button>
+  </div>
+  <div class="search">
+   <input id="search" placeholder="جستجوی محصول..." oninput="renderProducts()">
+   <button onclick="renderProducts()">⌕</button>
+  </div>
+ </div>
+ <div class="products" id="products"></div>
+ <p id="empty" class="muted" style="display:none;text-align:center;padding:30px">محصولی پیدا نشد.</p>
+</section>
+
+<section class="comparison" id="compare">
+ <div class="container">
+  <div class="eyebrow">بررسی و تحلیل بازار</div>
+  <h2 class="section-title">مقایسه <span class="gold">قیمت محصولات</span></h2>
+  <p class="section-sub">مقایسه دو محصول هم‌گروه از نظر قیمت و مشخصات.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>مشخصات</th><th>مدل 1401255</th><th>مدل MDSS-CH1780</th></tr></thead>
+    <tbody>
+     <tr><td>نوع محصول</td><td>تی‌شرت کلاه‌دار و شلوار</td><td>تی‌شرت و شلوارک</td></tr>
+     <tr><td>جنس</td><td>نخ</td><td>پنبه و الیاف نخی</td></tr>
+     <tr><td>تنخور</td><td>معمولی</td><td>معمولی</td></tr>
+     <tr><td>تعداد تکه</td><td>۲ تکه</td><td>۲ تکه</td></tr>
+     <tr><td>قیمت مرجع</td><td><strong>۴٬۸۰۰٬۰۰۰ تومان</strong></td><td><strong>۸٬۵۰۰٬۰۰۰ تومان</strong></td></tr>
+     <tr><td>تفاوت قیمت</td><td colspan="2">مدل دوم ۳٬۷۰۰٬۰۰۰ تومان گران‌تر است.</td></tr>
+     <tr><td>منبع</td>
+      <td><a class="source-link" href="https://evazar.ir/product/%D8%B3%D8%AA-%D8%AA%DB%8C-%D8%B4%D8%B1%D8%AA-%DA%A9%D9%84%D8%A7%D9%87-%D8%AF%D8%A7%D8%B1-%D9%88-%D8%B4%D9%84%D9%88%D8%A7%D8%B1-%D9%85%D8%B1%D8%AF%D8%A7%D9%86%D9%87-%D9%85%D8%AF%D9%84-1401255/" target="_blank" rel="noopener">بررسی کالا ↗</a></td>
+      <td><a class="source-link" href="https://evazar.ir/product/%D8%B3%D8%AA-%D8%AA%DB%8C-%D8%B4%D8%B1%D8%AA-%D9%88-%D8%B4%D9%84%D9%88%D8%A7%D8%B1%DA%A9-%D9%85%D8%B1%D8%AF%D8%A7%D9%86%D9%87-%D9%85%D8%AF%D9%84-mdss-ch1780/" target="_blank" rel="noopener">بررسی کالا ↗</a></td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note">قیمت‌ها قیمت مرجع ثبت‌شده در صفحات محصول هستند و ممکن است تغییر کرده باشند. قبل از فروش یا ثبت سفارش، قیمت و موجودی را بررسی کنید.</p>
+  <div class="stats">
+   <div class="stat"><span>کمترین قیمت سبد تی‌شرت مردانه</span><strong>۲۸۹٬۰۰۰</strong><span>تومان</span></div>
+   <div class="stat"><span>میانه قیمت سبد تی‌شرت مردانه</span><strong>۱٬۳۵۳٬۹۵۰</strong><span>تومان</span></div>
+   <div class="stat"><span>بیشترین قیمت سبد تی‌شرت مردانه</span><strong>۳٬۴۲۵٬۳۰۰</strong><span>تومان</span></div>
+  </div>
+  <p class="note">آمار مرجع گزارش تیندکس از دیجی‌کالا، تاریخ ۱۴ آذر ۱۴۰۵ است.</p>
+ </div>
+</section>
+
+<section class="editorial">
+ <div class="container reveal">
+  <div class="eyebrow">RASTEGAR STORE</div>
+  <h2>انتخابی فراتر از<br><span class="gold">یک لباس ساده.</span></h2>
+  <p>ما به جزئیات اهمیت می‌دهیم؛ از معرفی دقیق محصول تا مقایسه قیمت و انتخاب بهتر.</p>
+  <br><a class="btn" href="#shop">مشاهده ویترین ←</a>
+ </div>
+</section>
+
+<section class="container" id="about">
+ <div class="eyebrow">چرا رستگار استور؟</div>
+ <h2 class="section-title">تجربه‌ای <span class="gold">متفاوت</span></h2>
+ <div class="benefits">
+  <article class="benefit reveal"><span>01</span><h3>اطلاعات شفاف</h3><p>مشخصات محصول و منبع قیمت در دسترس مشتری قرار می‌گیرد.</p></article>
+  <article class="benefit reveal"><span>02</span><h3>مقایسه هوشمند</h3><p>امکان مقایسه قیمت و مشخصات کالاهای هم‌دسته.</p></article>
+  <article class="benefit reveal"><span>03</span><h3>طراحی واکنش‌گرا</h3><p>نمایش منظم در موبایل، تبلت و کامپیوتر.</p></article>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div><h3>RASTEGAR STORE</h3><p>فروشگاه اینترنتی پوشاک و استایل</p><p>تجربه‌ای متفاوت از انتخاب و خرید.</p></div>
+   <div><h3>دسترسی سریع</h3><a href="#home">خانه</a><a href="#shop">محصولات</a><a href="#compare">مقایسه قیمت</a></div>
+   <div><h3>ارتباط با ما</h3><p>ایمیل: info@example.com</p><p>تلفن: به‌زودی</p></div>
+  </div>
+  <div class="copyright">© ۱۴۰۵ تمامی حقوق برای RASTEGAR STORE محفوظ است.</div>
+ </div>
+</footer>
+
+<div class="modal" id="detailModal" onclick="outside(event,'detailModal')">
+ <div class="modal-box">
+  <div class="modal-head"><h3>مشخصات محصول</h3><button class="close" onclick="closeModal('detailModal')">×</button></div>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
+<div class="modal" id="cartModal" onclick="outside(event,'cartModal')">
+ <div class="modal-box">
+  <div class="modal-head"><h3>سبد خرید</h3><button class="close" onclick="closeModal('cartModal')">×</button></div>
+  <div id="cartItems"></div>
+  <div class="total"><span>مجموع:</span><span class="gold" id="totalPrice">۰ تومان</span></div>
+  <button class="btn" style="width:100%" onclick="checkout()">ادامه خرید</button>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const data=[
+ {
+  id:1,category:"set",
+  name:"ست تی‌شرت کلاه‌دار و شلوار مردانه مدل 1401255",
+  price:4800000,brand:"متفرقه",
+  image:"https://dkstatics-public.digikala.com/digikala-products/3474aed53b548001f664c80f8444660d1aec3d38_1653368864.jpg?x-oss-process=image%2Fresize%2Cm_lfit%2Ch_800%2Cw_800%2Fquality%2Cq_85%2Fformat%2Cwebp",
+  fallback:"https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=800&q=85",
+  description:"ست دو تکه شامل تی‌شرت کلاه‌دار آستین کوتاه و شلوار، با طرح ساده و تنخور معمولی.",
+  specs:["جنس: نخ","طرح: ساده","نوع آستین: کوتاه","تنخور: معمولی","تعداد تکه: دو عدد","کد کالا: 8585107"],
+  source:"https://evazar.ir/product/ست-تی-شرت-کلاه-دار-و-شلوار-مردانه-مدل-1401255/",
+  label:"۲۰٪ تخفیف در منبع"
+ },
+ {
+  id:2,category:"set",
+  name:"ست تی‌شرت و شلوارک مردانه مدل MDSS-CH1780",
+  price:8500000,brand:"متفرقه",
+  image:"https://dkstatics-public.digikala.com/digikala-products/5a6adfed774a36a00f349cd84a3dbbce7b0ff129_1785610389.jpg?x-oss-process=image%2Fresize%2Cm_lfit%2Ch_800%2Cw_800%2Fquality%2Cq_90",
+  fallback:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800&q=85",
+  description:"ست دو تکه مشکی شامل تی‌شرت آستین کوتاه یقه گرد و شلوارک با کمر کشی.",
+  specs:["جنس: پنبه و الیاف نخی","رنگ: مشکی","طرح: چاپی و تکه‌دوزی","نوع آستین: کوتاه","تنخور: معمولی","تعداد تکه: دو عدد","کد کالا: 19146085"],
+  source:"https://evazar.ir/product/ست-تی-شرت-و-شلوارک-مردانه-مدل-mdss-ch1780/",
+  label:"ست تابستانی"
+ }
+];
+
+let category="all";
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("rastegarCart")||"[]");if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+
+function toman(n){return new Intl.NumberFormat("fa-IR").format(n)+" تومان";}
+
+function renderProducts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=data.filter(p=>
+  (category==="all"||p.category===category)&&
+  p.name.toLowerCase().includes(q)
+ );
+
+ document.getElementById("products").innerHTML=list.map(p=>`
+  <article class="product">
+   <span class="product-label">${p.label}</span>
+   <div class="product-img">
+    <img src="${p.image}" data-fallback="${p.fallback}" loading="lazy" alt="${p.name}" onerror="this.onerror=null;this.src=this.dataset.fallback">
+   </div>
+   <div class="product-info">
+    <div class="product-brand">${p.brand}</div>
+    <h3 class="product-name">${p.name}</h3>
+    <p class="product-description">${p.description}</p>
+    <div class="product-price">${toman(p.price)}</div>
+    <div class="product-meta">قیمت مرجع | منبع: صفحه معرفی کالا</div>
+    <div class="product-actions">
+     <button onclick="addCart(${p.id})">افزودن به سبد</button>
+     <button onclick="details(${p.id})">مشخصات کامل</button>
+    </div>
+   </div>
+  </article>
+ `).join("");
+
+ document.getElementById("empty").style.display=list.length?"none":"block";
+}
+
+function filterProducts(cat,btn){
+ category=cat;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ renderProducts();
+}
+
+function showCategory(cat){
+ category=cat;
+ document.querySelectorAll(".filter").forEach(x=>{
+  x.classList.toggle("active",x.getAttribute("onclick")?.includes("'" + cat + "'"));
+ });
+ renderProducts();
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+
+function details(id){
+ const p=data.find(x=>x.id===id);
+ document.getElementById("detailContent").innerHTML=`
+ <div class="detail-grid">
+  <img src="${p.image}" data-fallback="${p.fallback}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="${p.name}">
+  <div>
+   <div class="eyebrow">${p.brand}</div>
+   <h2>${p.name}</h2>
+   <p>${p.description}</p>
+   <h3 class="gold" style="margin:15px 0">${toman(p.price)}</h3>
+   <ul>${p.specs.map(x=>`<li>${x}</li>`).join("")}</ul>
+   <button class="btn" onclick="addCart(${p.id});closeModal('detailModal')">افزودن به سبد</button>
+   <br><br><a href="${p.source}" target="_blank" rel="noopener" class="gold" style="font-size:11px">مشاهده منبع و بررسی قیمت ↗</a>
+  </div>
+ </div>
+ <p class="note">این کالا نمونه بازار است و فروش مستقیم آن در رستگار استور فعال نشده است.</p>`;
+ document.getElementById("detailModal").classList.add("show");
+}
+
+function addCart(id){
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({id,qty:1});
+ saveCart();
+ toast("به سبد خرید اضافه شد");
+}
+function saveCart(){
+ localStorage.setItem("rastegarCart",JSON.stringify(cart));
+ updateCart();
+}
+function updateCart(){
+ document.getElementById("cartCount").textContent=new Intl.NumberFormat("fa-IR").format(cart.reduce((s,x)=>s+x.qty,0));
+}
+function openCart(){renderCart();document.getElementById("cartModal").classList.add("show")}
+function renderCart(){
+ const area=document.getElementById("cartItems");
+ if(!cart.length)area.innerHTML='<p class="muted">سبد خرید خالی است.</p>';
+ else area.innerHTML=cart.map(item=>{
+  const p=data.find(x=>x.id===item.id);
+  if(!p)return "";
+  return `<div class="cart-row"><div><h4>${p.name}</h4><small>${toman(p.price)}</small></div><div class="qty"><button onclick="changeQty(${p.id},1)">+</button>${item.qty}<button onclick="changeQty(${p.id},-1)">−</button></div></div>`;
+ }).join("");
+ const total=cart.reduce((s,item)=>{
+  const p=data.find(x=>x.id===item.id);
+  return s+(p?p.price*item.qty:0);
+ },0);
+ document.getElementById("totalPrice").textContent=toman(total);
+}
+function changeQty(id,n){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=n;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ saveCart();renderCart();
+}
+function checkout(){toast("درگاه پرداخت هنوز به سایت متصل نشده است.")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function outside(e,id){if(e.target.id===id)closeModal(id)}
+function toast(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;t.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.classList.remove("show"),2500);
+}
+
+/* Scroll reveal observer */
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting){
+   e.target.classList.add("visible");
+   observer.unobserve(e.target);
+  }
+ });
+},{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* Loader */
+window.addEventListener("load",()=>{
+ setTimeout(()=>document.getElementById("loader").classList.add("hide"),900);
+});
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
